@@ -22,6 +22,11 @@ export function HeroBackground() {
 
   useEffect(() => {
     tryPlay();
+    const timer = window.setTimeout(() => {
+      const video = videoRef.current;
+      if (video && video.paused && !video.error) setPlayBlocked(true);
+    }, 4000);
+    return () => window.clearTimeout(timer);
   }, [tryPlay]);
 
   useEffect(() => {
@@ -49,12 +54,17 @@ export function HeroBackground() {
           loop
           playsInline
           preload="auto"
+          className={playBlocked ? styles.paused : undefined}
           poster="/assets/restart-hero-primer-fotograma.jpg"
           onError={() => setVideoFailed(true)}
           onCanPlay={() => tryPlay()}
           onPlaying={() => setPlayBlocked(false)}
           src="/assets/restart-hero-web-loop.mp4"
         />
+      )}
+      {playBlocked && !videoFailed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.animatedFallback} src="/assets/restart-hero-respaldo.gif" alt="" width="360" height="202" />
       )}
       {playBlocked && !videoFailed && (
         <button type="button" className={styles.play} onClick={() => tryPlay(true)}>Reproducir video</button>
