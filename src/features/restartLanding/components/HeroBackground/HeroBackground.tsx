@@ -67,7 +67,7 @@ export function HeroBackground() {
         <img className={styles.animatedFallback} src="/assets/restart-hero-respaldo.gif" alt="" width="360" height="202" />
       )}
       {playBlocked && !videoFailed && (
-        <button type="button" className={styles.play} onClick={() => tryPlay(true)}>Reproducir video</button>
+        <button type="button" className={styles.play} onClick={() => tryPlay(true)}>Ingresar</button>
       )}
     </div>
   );
