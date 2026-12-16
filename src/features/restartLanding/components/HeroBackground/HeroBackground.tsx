@@ -40,11 +40,17 @@ export function HeroBackground() {
     };
   }, [playBlocked, tryPlay]);
 
+  useEffect(() => {
+    const startFromHint = () => tryPlay(true);
+    window.addEventListener("restart-hero-play", startFromHint);
+    return () => window.removeEventListener("restart-hero-play", startFromHint);
+  }, [tryPlay]);
+
   return (
     <div className={styles.background}>
-      {/* The image remains underneath if the video cannot load or play. */}
+      {/* The first frame remains visible if the video cannot load. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/portada-nuevas-oportunidades.jpg" alt="" width="1024" height="1536" fetchPriority="high" />
+      <img src="/assets/restart-hero-primer-fotograma.jpg" alt="" width="1280" height="720" fetchPriority="high" />
       {!videoFailed && (
         <video
           ref={videoRef}
@@ -54,20 +60,12 @@ export function HeroBackground() {
           loop
           playsInline
           preload="auto"
-          className={playBlocked ? styles.paused : undefined}
           poster="/assets/restart-hero-primer-fotograma.jpg"
           onError={() => setVideoFailed(true)}
           onCanPlay={() => tryPlay()}
           onPlaying={() => setPlayBlocked(false)}
           src="/assets/restart-hero-web-loop.mp4"
         />
-      )}
-      {playBlocked && !videoFailed && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className={styles.animatedFallback} src="/assets/restart-hero-respaldo.gif" alt="" width="360" height="202" />
-      )}
-      {playBlocked && !videoFailed && (
-        <button type="button" className={styles.play} onClick={() => tryPlay(true)}>Ingresar</button>
       )}
     </div>
   );
