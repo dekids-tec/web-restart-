@@ -149,8 +149,8 @@ export function RestartLanding() {
           </div>
           <div className={styles["intro-session-action"]}>
             <dl className={styles["intro-session-prices"]}>
-              <div><dt>Del 15 al 20 de diciembre</dt><dd>$799</dd></div>
-              <div><dt>El mismo día</dt><dd>$999</dd></div>
+              <div><dt>Del 15 al 20 de diciembre</dt><dd>$499</dd></div>
+              <div><dt>El mismo día</dt><dd>$799</dd></div>
             </dl>
             <p className={styles["intro-session-credit"]}>Este costo se abona a tu programa de RESTART+ si decides tomarlo.</p>
             <a className={styles["button"] + " " + styles["button-red"]} href="https://wa.me/525635641413?text=Hola%2C%20equipo%20Dekids.%20Me%20interesa%20la%20sesi%C3%B3n%20Bases%20de%20la%20IA%20de%20RESTART%2B.%20%C2%BFMe%20pueden%20compartir%20m%C3%A1s%20informaci%C3%B3n%20y%20decirme%20c%C3%B3mo%20inscribirme%3F" target="_blank" rel="noopener noreferrer">Inscríbete a la sesión</a>
