@@ -3,6 +3,7 @@ import styles from "./RestartLanding.module.css";
 import { PortfolioSection } from "../PortfolioSection";
 import { HeroBackground } from "../HeroBackground";
 import { HeroTitle } from "./HeroTitle";
+import { HeroScrollHint } from "./HeroScrollHint";
 import { StoriesCarousel } from "./StoriesCarousel";
 import { CurriculumCarousel } from "./CurriculumCarousel";
 import { InvestmentOffers } from "./InvestmentOffers";
@@ -39,6 +40,7 @@ export function RestartLanding() {
     <div className={styles["hero-experience"]}>
     <div className={styles["hero-screen"]} data-hero-screen>
       <HeroBackground />
+      <HeroScrollHint />
     <section className={styles["hero"]} aria-labelledby="pregunta">
       <div className={styles["shell"] + " " + styles["hero-inner"]}>
         <div className={styles["hero-copy"]}>
