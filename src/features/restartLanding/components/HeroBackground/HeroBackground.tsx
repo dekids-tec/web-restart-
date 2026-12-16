@@ -9,9 +9,9 @@ export function HeroBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const playPending = useRef(false);
 
-  const tryPlay = useCallback(() => {
+  const tryPlay = useCallback((userInitiated = false) => {
     const video = videoRef.current;
-    if (!video || playPending.current || !video.paused) return;
+    if (!video || (playPending.current && !userInitiated) || !video.paused) return;
     video.muted = true;
     video.defaultMuted = true;
     playPending.current = true;
@@ -26,11 +26,12 @@ export function HeroBackground() {
 
   useEffect(() => {
     if (!playBlocked) return;
-    window.addEventListener("pointerdown", tryPlay);
-    window.addEventListener("keydown", tryPlay);
+    const retry = () => tryPlay(true);
+    window.addEventListener("pointerdown", retry);
+    window.addEventListener("keydown", retry);
     return () => {
-      window.removeEventListener("pointerdown", tryPlay);
-      window.removeEventListener("keydown", tryPlay);
+      window.removeEventListener("pointerdown", retry);
+      window.removeEventListener("keydown", retry);
     };
   }, [playBlocked, tryPlay]);
 
@@ -50,13 +51,13 @@ export function HeroBackground() {
           preload="auto"
           poster="/assets/restart-hero-primer-fotograma.jpg"
           onError={() => setVideoFailed(true)}
-          onCanPlay={tryPlay}
+          onCanPlay={() => tryPlay()}
           onPlaying={() => setPlayBlocked(false)}
           src="/assets/restart-hero-web-loop.mp4"
         />
       )}
       {playBlocked && !videoFailed && (
-        <button type="button" className={styles.play} onClick={tryPlay}>Reproducir video</button>
+        <button type="button" className={styles.play} onClick={() => tryPlay(true)}>Reproducir video</button>
       )}
     </div>
   );
