@@ -39,6 +39,29 @@ export function HeroTitle() {
     return () => window.removeEventListener("resize", measureOrigin);
   }, []);
 
+  useLayoutEffect(() => {
+    if (CSS.supports("animation-timeline: scroll()") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = document.documentElement;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const progress = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.45)));
+      root.style.setProperty("--hero-scroll-delay", `${-progress}s`);
+    };
+    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+    update();
+    root.dataset.heroScrollFallback = "true";
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      delete root.dataset.heroScrollFallback;
+      root.style.removeProperty("--hero-scroll-delay");
+    };
+  }, []);
+
   return (
     <h1 id="pregunta">
       <span ref={lineRef} className={styles["hero-line"]}>Ya has recorrido un gran camino.</span>

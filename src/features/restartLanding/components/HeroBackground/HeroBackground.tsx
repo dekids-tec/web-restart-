@@ -7,24 +7,21 @@ export function HeroBackground() {
   const [videoFailed, setVideoFailed] = useState(false);
   const [playBlocked, setPlayBlocked] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const playPending = useRef(false);
 
   const tryPlay = useCallback(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || playPending.current || !video.paused) return;
     video.muted = true;
     video.defaultMuted = true;
+    playPending.current = true;
     void video.play().then(() => setPlayBlocked(false)).catch(() => {
       if (video.paused && !video.error) setPlayBlocked(true);
-    });
+    }).finally(() => { playPending.current = false; });
   }, []);
 
   useEffect(() => {
     tryPlay();
-    const timer = window.setTimeout(() => {
-      const video = videoRef.current;
-      if (video?.paused && !video.error) setPlayBlocked(true);
-    }, 2000);
-    return () => window.clearTimeout(timer);
   }, [tryPlay]);
 
   useEffect(() => {
@@ -51,7 +48,7 @@ export function HeroBackground() {
           loop
           playsInline
           preload="auto"
-          poster="/assets/portada-nuevas-oportunidades.jpg"
+          poster="/assets/restart-hero-primer-fotograma.jpg"
           onError={() => setVideoFailed(true)}
           onCanPlay={tryPlay}
           onPlaying={() => setPlayBlocked(false)}

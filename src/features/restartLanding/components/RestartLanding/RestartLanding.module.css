@@ -71,6 +71,30 @@
     .hero-wordmark { animation-name: wordmarkScroll; }
   }
 }
+:global(html[data-hero-scroll-fallback="true"]) .hero-experience { height: 245svh; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-screen { position: sticky; top: 0; }
+:global(html[data-hero-scroll-fallback="true"]) .header,
+:global(html[data-hero-scroll-fallback="true"]) .hero::before,
+:global(html[data-hero-scroll-fallback="true"]) .hero-eyebrow,
+:global(html[data-hero-scroll-fallback="true"]) .hero-line,
+:global(html[data-hero-scroll-fallback="true"]) .hero-question,
+:global(html[data-hero-scroll-fallback="true"]) .hero-enroll,
+:global(html[data-hero-scroll-fallback="true"]) .hero-whatsapp,
+:global(html[data-hero-scroll-fallback="true"]) .hero-wordmark {
+  animation-duration: 1s;
+  animation-timing-function: cubic-bezier(.42, 0, .25, 1);
+  animation-fill-mode: both;
+  animation-play-state: paused;
+  animation-delay: var(--hero-scroll-delay, 0s);
+}
+:global(html[data-hero-scroll-fallback="true"]) .header { animation-name: headerScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero::before { animation-name: overlayScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-eyebrow { animation-name: eyebrowScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-line { animation-name: lineSize; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-question { animation-name: openingQuestionScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-enroll { animation-name: actionsScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-whatsapp { animation-name: whatsappScroll; }
+:global(html[data-hero-scroll-fallback="true"]) .hero-wordmark { animation-name: wordmarkScroll; }
 @keyframes lineSize { 0% { font-size: var(--line-opening-fitted, var(--line-opening-size)); transform: translate(var(--opening-x, 0px), var(--opening-y, 0px)); } 65%, 100% { font-size: var(--line-final-size); transform: translate(0, 0); } }
 @keyframes openingQuestionScroll { 0%, 60% { opacity: 0; visibility: hidden; } 78%, 100% { opacity: 1; visibility: visible; } }
 @keyframes headerScroll { 0%, 65% { opacity: 0; visibility: hidden; transform: translateY(-24px); } 95%, 100% { opacity: 1; visibility: visible; transform: translateY(0); } }
