@@ -1,0 +1,30 @@
+.cta, .submit { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 14px 22px; border: 1px solid transparent; border-radius: var(--radius-button); font: inherit; font-size: .9375rem; font-weight: 800; cursor: pointer; transition: color .2s, background .2s, border-color .2s, transform .2s; }
+.cta:hover, .submit:hover { transform: translateY(-2px); }
+.red:hover, .submit:hover { background: var(--light); border-color: var(--red-text); color: var(--red-text); }
+.dark:hover { background: var(--light); color: var(--ink); }
+.red, .submit { color: #fff; background: var(--red-action); }
+.dark { color: var(--light); background: var(--ink); }
+.dialog { box-sizing: border-box; width: min(620px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: var(--radius-dialog); color: var(--ink); background: var(--light); box-shadow: 0 24px 80px #0007; text-align: left; }
+.dialog::backdrop { background: #090909c9; backdrop-filter: blur(5px); }
+.panel { position: relative; padding: clamp(28px, 5vw, 48px); }
+.panel h2 { margin: 0 35px 16px 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: .98; letter-spacing: -.06em; }
+.close { position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border: 1px solid var(--edge); border-radius: var(--radius-button); background: transparent; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.eyebrow { margin: 0 0 14px; color: var(--red-text); font-size: .75rem; font-weight: 800; letter-spacing: .13em; }
+.intro, .note { margin: 0 0 20px; line-height: 1.5; }
+.option { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 12px; padding: 20px; border: 1px solid var(--edge); border-radius: var(--radius-button); background: white; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.option strong, .option span:first-of-type { grid-column: 1; }
+.option span:first-of-type { font-size: .9rem; line-height: 1.4; }
+.option span:last-child:not(:first-of-type) { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 1.4rem; }
+.option:disabled { cursor: not-allowed; opacity: .58; }
+.option:not(:disabled):hover { border-color: var(--red); }
+.back { margin: 0 0 22px; padding: 0; border: 0; background: transparent; color: var(--red-text); font: inherit; font-weight: 700; cursor: pointer; }
+.label { display: block; margin-bottom: 8px; font-size: .9rem; font-weight: 700; }
+.input { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 6px; font: inherit; }
+.account { margin: 22px 0; }
+.account > div { padding: 12px 0; border-bottom: 1px solid var(--edge); }
+.account dt { margin-bottom: 5px; font-size: .8rem; font-weight: 700; }
+.account dd { display: flex; align-items: center; justify-content: space-between; gap: 12px; overflow-wrap: anywhere; }
+.account button { padding: 5px 8px; border: 1px solid var(--edge); border-radius: var(--radius-button); background: transparent; color: var(--red-text); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.note { font-size: .875rem; }
+.submit { width: 100%; }
+.dialog button:focus-visible, .dialog a:focus-visible, .dialog input:focus-visible, .cta:focus-visible { outline: 2px solid var(--red-text); outline-offset: 3px; }

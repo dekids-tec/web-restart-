@@ -1,0 +1,87 @@
+[
+  {
+    "title": "¿Qué sigue para mí?",
+    "project": "Mi mapa de reinvención personal.",
+    "objective": "Reconocer el potencial de mi experiencia e identificar nuevas posibilidades de desarrollo personal y profesional.",
+    "topics": [
+      "Barreras mentales y la creatividad en la edad adulta.",
+      "El mundo que conocíamos vs. el mundo que está surgiendo.",
+      "Habilidades necesarias para la era de la IA.",
+      "Inventario de conocimientos, experiencias y talentos.",
+      "Identificación de intereses y proyectos pendientes.",
+      "Mentalidad de aprendizaje continuo.",
+      "Introducción a las herramientas de inteligencia artificial.",
+      "Cierre: Mi mapa de reinvención personal."
+    ]
+  },
+  {
+    "title": "La inteligencia artificial es mi aliada",
+    "project": "Mi propio asistente de inteligencia artificial.",
+    "objective": "Comprender la inteligencia artificial y aprender a utilizarla como una aliada para pensar, aprender, crear y resolver problemas.",
+    "topics": [
+      "¿Qué es la inteligencia artificial y cómo funciona?",
+      "Principales herramientas de IA generativa.",
+      "Cómo comunicarnos con la IA: diseño de prompts.",
+      "Investigación y aprendizaje personalizado.",
+      "Generación de imágenes, audio, video y presentaciones.",
+      "Análisis de información y documentos.",
+      "Pensamiento crítico, privacidad y verificación de información.",
+      "Creación de asistentes personalizados con IA.",
+      "Cierre: Mi propio asistente de inteligencia artificial."
+    ]
+  },
+  {
+    "title": "De mi experiencia a una oportunidad",
+    "project": "Mi proyecto.",
+    "objective": "Descubrir cómo transformar los conocimientos, intereses y experiencias acumulados durante años en nuevas oportunidades.",
+    "topics": [
+      "Emprender es más que poner un negocio.",
+      "Tendencias globales y nuevas oportunidades.",
+      "Identificación de problemas y necesidades reales.",
+      "Design Thinking.",
+      "Técnicas de creatividad e ideación.",
+      "Investigación de mercado con IA y definición del público objetivo.",
+      "Diseño de una propuesta de valor.",
+      "Modelos de negocio y monetización.",
+      "Cierre: Mi proyecto."
+    ]
+  },
+  {
+    "title": "De una idea a una realidad digital",
+    "project": "Mi primer producto digital.",
+    "objective": "Desarrollar la autonomía tecnológica necesaria para convertir una idea en un producto o proyecto digital.",
+    "topics": [
+      "Herramientas digitales para crear sin saber programar.",
+      "Introducción al desarrollo web con IA.",
+      "Creación de una identidad visual y diseño de experiencias digitales.",
+      "Creación de páginas web y landing pages.",
+      "Publicación de un proyecto en internet.",
+      "Seguridad y privacidad digital.",
+      "Cierre: Mi primer producto digital."
+    ]
+  },
+  {
+    "title": "Tecnología para potenciar mis capacidades",
+    "project": "Mi propio ecosistema digital.",
+    "objective": "Integrar la tecnología y la IA en mi vida cotidiana para ser más autónomo, productivo y creativo.",
+    "topics": [
+      "Radiografía de mis actividades cotidianas.",
+      "Herramientas de productividad.",
+      "Introducción a la automatización y flujos de trabajo con inteligencia artificial.",
+      "Creación de contenido digital.",
+      "Cierre: Mi propio ecosistema digital."
+    ]
+  },
+  {
+    "title": "Mi siguiente capítulo",
+    "project": "Mi proyecto de reinvención.",
+    "objective": "Integrar todo lo aprendido, presentar un proyecto propio y definir los siguientes pasos para que continúe desarrollándose.",
+    "topics": [
+      "Storytelling.",
+      "Comunicación efectiva. Cómo presentar una idea.",
+      "Diseño de un pitch.",
+      "Plan de acción para los próximos 90 días.",
+      "Cierre: Mi proyecto de reinvención."
+    ]
+  }
+]

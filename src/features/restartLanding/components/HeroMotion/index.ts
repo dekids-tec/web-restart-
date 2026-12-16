@@ -1,0 +1,1 @@
+export { HeroMotion } from "./HeroMotion";

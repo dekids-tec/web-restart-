@@ -1,0 +1,10 @@
+.motion { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+.pathway { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.trail { fill: none; stroke: var(--red); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; }
+@media (prefers-reduced-motion: no-preference) {
+  .pathway { animation: pathwayScene 5.2s ease-out both; }
+  .trail { animation: draw 3.4s cubic-bezier(.4,0,.2,1) .2s both; }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes pathwayScene { 0% { opacity: 0; } 15%, 67% { opacity: .9; } 100% { opacity: 0; } }
+@media (max-width: 740px) { .pathway { width: 80%; left: -10%; } }

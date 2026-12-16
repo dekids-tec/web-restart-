@@ -1,10 +1,15 @@
 :root {
   color-scheme: light;
+  --radius-button: 10px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
   --ink: #090909;
   --paper: #f2eee7;
   --light: #fffdfa;
   --red: #f52137;
   --red-text: #b71329;
+  --red-action: #c71930;
+  --red-on-dark: #ff6573;
   --edge: rgba(9, 9, 9, .17);
   --dark-edge: rgba(255, 253, 250, .22);
   font-family: Arial, Helvetica, sans-serif;
